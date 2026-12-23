@@ -1,0 +1,1012 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Misi Istana Ais: Ungkapan &amp; Persamaan Algebra</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Fredoka (kartun comel) & Nunito -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ice-deep: #0c356a;
+      --ice-mid: #1d6fa5;
+      --ice-bright: #56ccf2;
+      --ice-light: #e0f7ff;
+      --aurora-purple: #8b5cf6;
+      --aurora-pink: #e879f9;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Nunito', sans-serif;
+      background: linear-gradient(180deg, #0b2447 0%, #194b8c 38%, #3893d1 72%, #a8e4ff 100%);
+      color: #0c2b59;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    h1, h2, h3, .font-cartoon {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Aurora lembut di langit */
+    .aurora {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 60% 35% at 20% 12%, rgba(167, 139, 250, 0.35), transparent 70%),
+        radial-gradient(ellipse 55% 30% at 80% 18%, rgba(56, 189, 248, 0.35), transparent 70%),
+        radial-gradient(ellipse 45% 25% at 50% 8%, rgba(232, 121, 249, 0.22), transparent 70%);
+      animation: auroraFloat 10s ease-in-out infinite alternate;
+    }
+
+    @keyframes auroraFloat {
+      0% { opacity: 0.75; transform: translateY(0) scale(1); }
+      100% { opacity: 1; transform: translateY(-10px) scale(1.04); }
+    }
+
+    /* Salji jatuh */
+    #snow-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      overflow: hidden;
+    }
+
+    .snowflake {
+      position: absolute;
+      top: -24px;
+      color: rgba(255, 255, 255, 0.88);
+      user-select: none;
+      animation: fall linear infinite;
+      filter: drop-shadow(0 0 4px rgba(186, 230, 253, 0.8));
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); }
+      50% { transform: translateY(50vh) translateX(18px) rotate(180deg); }
+      100% { transform: translateY(105vh) translateX(-12px) rotate(360deg); }
+    }
+
+    /* Kad kaca ais (frost glass) */
+    .ice-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(224, 247, 255, 0.78));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 18px 40px rgba(8, 47, 94, 0.28),
+        inset 0 2px 12px rgba(255, 255, 255, 0.9);
+      border-radius: 28px;
+    }
+
+    /* Butang gaya kartun Frozen */
+    .btn-ice {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(180deg, #56ccf2 0%, #1d8ad8 100%);
+      color: #ffffff;
+      border: 3px solid #e0f7ff;
+      border-radius: 20px;
+      box-shadow: 0 6px 0 #0e5a94, 0 12px 24px rgba(14, 90, 148, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+      cursor: pointer;
+    }
+
+    .btn-ice:hover:not(:disabled) {
+      filter: brightness(1.06);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #0e5a94, 0 15px 26px rgba(14, 90, 148, 0.4);
+    }
+
+    .btn-ice:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #0e5a94, 0 4px 10px rgba(14, 90, 148, 0.3);
+    }
+
+    .btn-purple {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(180deg, #a78bfa 0%, #7c3aed 100%);
+      color: #ffffff;
+      border: 3px solid #f3e8ff;
+      border-radius: 20px;
+      box-shadow: 0 6px 0 #5b21b6, 0 12px 22px rgba(91, 33, 182, 0.35);
+      transition: transform 0.14s ease, box-shadow 0.14s ease;
+      cursor: pointer;
+    }
+
+    .btn-purple:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 0 #5b21b6, 0 14px 24px rgba(91, 33, 182, 0.4);
+    }
+
+    .btn-purple:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 #5b21b6;
+    }
+
+    /* Butang pilihan jawapan */
+    .option-btn {
+      font-family: 'Fredoka', sans-serif;
+      background: linear-gradient(180deg, #ffffff 0%, #e6f6ff 100%);
+      color: #0c356a;
+      border: 3px solid #93d5f7;
+      border-radius: 20px;
+      box-shadow: 0 5px 0 #62b1e0, 0 8px 16px rgba(12, 53, 106, 0.12);
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      transform: translateY(-3px);
+      background: linear-gradient(180deg, #f0faff 0%, #cceeff 100%);
+      border-color: #38bdf8;
+      box-shadow: 0 8px 0 #38bdf8, 0 12px 20px rgba(14, 116, 144, 0.2);
+    }
+
+    .option-btn:active:not(:disabled) {
+      transform: translateY(3px);
+      box-shadow: 0 2px 0 #62b1e0;
+    }
+
+    .option-btn.correct {
+      background: linear-gradient(180deg, #bbf7d0 0%, #34d399 100%);
+      border-color: #059669;
+      color: #064e3b;
+      box-shadow: 0 5px 0 #047857, 0 0 20px rgba(52, 211, 153, 0.7);
+      animation: popCorrect 0.45s ease;
+    }
+
+    .option-btn.wrong {
+      background: linear-gradient(180deg, #fecaca 0%, #f87171 100%);
+      border-color: #dc2626;
+      color: #7f1d1d;
+      box-shadow: 0 5px 0 #b91c1c;
+      animation: shake 0.42s ease;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+      opacity: 0.92;
+    }
+
+    /* Animasi */
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px) rotate(-1deg); }
+      40% { transform: translateX(8px) rotate(1deg); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    @keyframes popCorrect {
+      0% { transform: scale(1); }
+      45% { transform: scale(1.07); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 3.5s ease-in-out infinite;
+    }
+
+    /* Laluan kristal 12 soalan */
+    .crystal-node {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.45);
+      border: 2px solid rgba(255, 255, 255, 0.75);
+      color: #1e4b85;
+      transition: all 0.35s ease;
+      position: relative;
+    }
+
+    .crystal-node.active {
+      background: #fef08a;
+      border-color: #eab308;
+      color: #713f12;
+      transform: scale(1.22);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9);
+    }
+
+    .crystal-node.done-correct {
+      background: linear-gradient(135deg, #67e8f9, #3b82f6);
+      border-color: #ffffff;
+      color: #ffffff;
+      box-shadow: 0 0 12px rgba(103, 232, 249, 0.95);
+    }
+
+    .crystal-node.done-wrong {
+      background: linear-gradient(135deg, #fca5a5, #ef4444);
+      border-color: #ffffff;
+      color: #ffffff;
+    }
+
+    /* Zarah kilauan ais bila betul */
+    .sparkle-burst {
+      position: fixed;
+      pointer-events: none;
+      z-index: 50;
+      font-size: 22px;
+      animation: burstFly 0.9s ease-out forwards;
+    }
+
+    @keyframes burstFly {
+      0% { transform: translate(0, 0) scale(0.6) rotate(0deg); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(1.3) rotate(240deg); opacity: 0; }
+    }
+
+    /* Gunung salji latar belakang bawah */
+    .mountains-bg {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      width: 100%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .hidden-screen {
+      display: none !important;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Aurora & Salji -->
+  <div class="aurora"></div>
+  <div id="snow-container" aria-hidden="true"></div>
+
+  <!-- Latar belakang Gunung Salji & Istana Ais -->
+  <div class="mountains-bg" aria-hidden="true">
+    <svg viewBox="0 0 1440 240" preserveAspectRatio="none" class="w-full h-32 sm:h-44 block">
+      <!-- Gunung belakang -->
+      <path d="M0,240 L180,95 L340,185 L520,70 L720,170 L920,60 L1140,165 L1320,85 L1440,150 L1440,240 Z" fill="#cdeeff" fill-opacity="0.55" />
+      <!-- Puncak salji -->
+      <path d="M180,95 L130,138 L168,132 L188,150 L225,128 Z" fill="#ffffff" fill-opacity="0.85" />
+      <path d="M520,70 L468,120 L505,112 L528,132 L572,110 Z" fill="#ffffff" fill-opacity="0.85" />
+      <path d="M920,60 L862,115 L902,108 L926,128 L975,104 Z" fill="#ffffff" fill-opacity="0.85" />
+      <!-- Istana Ais kecil di tengah -->
+      <g transform="translate(665, 42)" opacity="0.72">
+        <polygon points="55,0 40,42 70,42" fill="#e0f2fe" />
+        <rect x="42" y="42" width="26" height="58" fill="#bae6fd" />
+        <polygon points="26,28 14,58 38,58" fill="#e0f2fe" />
+        <rect x="17" y="58" width="18" height="42" fill="#7dd3fc" />
+        <polygon points="84,28 72,58 96,58" fill="#e0f2fe" />
+        <rect x="75" y="58" width="18" height="42" fill="#7dd3fc" />
+        <rect x="30" y="75" width="50" height="35" fill="#bae6fd" />
+        <path d="M47,110 L47,88 Q55,78 63,88 L63,110 Z" fill="#38bdf8" />
+      </g>
+      <!-- Bukit salji hadapan -->
+      <path d="M0,240 L0,185 Q240,145 480,195 T960,185 T1440,195 L1440,240 Z" fill="#f0f9ff" />
+    </svg>
+  </div>
+
+  <!-- Kandungan Utama -->
+  <div class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 py-4 sm:py-6 max-w-4xl mx-auto w-full">
+
+    <!-- Bar Atas: Tajuk Mini & Butang Bunyi -->
+    <header class="w-full flex items-center justify-between mb-3 gap-2">
+      <div class="flex items-center gap-2 bg-white/75 backdrop-blur px-3 py-1.5 rounded-full border-2 border-white shadow">
+        <span class="text-xl">❄️</span>
+        <span class="font-cartoon text-sky-900 font-bold text-sm sm:text-base leading-tight">Misi Istana Ais</span>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <div id="hud-badges" class="hidden items-center gap-2">
+          <div class="bg-white/80 backdrop-blur px-3 py-1 rounded-full border-2 border-white shadow text-sky-900 font-extrabold text-xs sm:text-sm flex items-center gap-1">
+            <span>💎</span> <span id="score-val">0</span>
+          </div>
+          <div class="bg-purple-100/90 backdrop-blur px-3 py-1 rounded-full border-2 border-white shadow text-purple-900 font-extrabold text-xs sm:text-sm flex items-center gap-1">
+            <span>🔥</span> <span id="streak-val">0</span>
+          </div>
+        </div>
+        <button id="sound-toggle" type="button" onclick="toggleSound()"
+          class="bg-white/85 hover:bg-white text-sky-900 border-2 border-white rounded-full px-3 py-1.5 shadow font-bold text-xs sm:text-sm flex items-center gap-1 cursor-pointer transition"
+          title="Hidup/Matikan Bunyi">
+          <span id="sound-icon">🔊</span>
+          <span class="hidden sm:inline" id="sound-text">Bunyi</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- SKRIN 1: MULA (WELCOME) -->
+    <main id="screen-start" class="ice-card w-full p-5 sm:p-8 text-center">
+      <div class="inline-block bg-purple-100 text-purple-800 border-2 border-purple-200 px-4 py-1 rounded-full font-extrabold text-xs sm:text-sm mb-3">
+        ✨ Cabaran Algebra Musim Sejuk • 12 Soalan ✨
+      </div>
+
+      <h1 class="font-cartoon text-3xl sm:text-5xl font-bold text-sky-900 drop-shadow-sm leading-tight mb-2">
+        Misi Istana Ais
+      </h1>
+      <p class="font-cartoon text-lg sm:text-2xl font-semibold text-purple-700 mb-4">
+        Ungkapan &amp; Persamaan Algebra
+      </p>
+
+      <!-- Ilustrasi Kartun SVG: Puteri Ais & Orang Salji Comel -->
+      <div class="flex items-end justify-center gap-3 sm:gap-8 my-4">
+        <!-- Puteri Ais Kartun -->
+        <div class="float-slow">
+          <svg width="128" height="145" viewBox="0 0 128 145" class="w-24 h-28 sm:w-32 sm:h-36 drop-shadow-md">
+            <!-- Jubah ais -->
+            <path d="M40,90 Q64,78 88,90 L108,140 L20,140 Z" fill="url(#dressGrad)" stroke="#e0f2fe" stroke-width="3" />
+            <!-- Kilauan jubah -->
+            <path d="M48,100 L52,126 M74,98 L82,128" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity="0.7" />
+            <!-- Rambut tocang -->
+            <path d="M36,42 Q20,68 32,102 Q38,112 44,104 Q35,76 46,56 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+            <!-- Kepala -->
+            <circle cx="64" cy="48" r="24" fill="#fde6d2" stroke="#f5c6a5" stroke-width="2" />
+            <!-- Rambut atas -->
+            <path d="M39,46 Q42,18 64,20 Q88,20 89,48 Q78,34 64,34 Q50,34 39,46 Z" fill="#fef3c7" stroke="#f59e0b" stroke-width="2" />
+            <!-- Tiara Ais -->
+            <path d="M48,26 L56,14 L64,22 L72,12 L80,26 Z" fill="#67e8f9" stroke="#ffffff" stroke-width="2" />
+            <!-- Mata kartun comel -->
+            <circle cx="55" cy="48" r="4" fill="#1e3a8a" />
+            <circle cx="73" cy="48" r="4" fill="#1e3a8a" />
+            <circle cx="56.5" cy="46.5" r="1.4" fill="#ffffff" />
+            <circle cx="74.5" cy="46.5" r="1.4" fill="#ffffff" />
+            <!-- Pipi merah jambu -->
+            <ellipse cx="48" cy="55" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.7" />
+            <ellipse cx="80" cy="55" rx="4.5" ry="2.8" fill="#fda4af" opacity="0.7" />
+            <!-- Senyuman -->
+            <path d="M58,58 Q64,64 70,58" fill="none" stroke="#be123c" stroke-width="2.2" stroke-linecap="round" />
+            <!-- Tongkat salji -->
+            <line x1="94" y1="78" x2="108" y2="112" stroke="#7dd3fc" stroke-width="4" stroke-linecap="round" />
+            <circle cx="94" cy="76" r="8" fill="#bae6fd" stroke="#ffffff" stroke-width="2" />
+            <text x="94" y="80" text-anchor="middle" font-size="10" fill="#0369a1">❄</text>
+            <defs>
+              <linearGradient id="dressGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#67e8f9" />
+                <stop offset="100%" stop-color="#2563eb" />
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <!-- Orang Salji Kartun Comel -->
+        <div class="float-slow" style="animation-delay: 0.6s;">
+          <svg width="110" height="135" viewBox="0 0 110 135" class="w-20 h-24 sm:w-28 sm:h-32 drop-shadow-md">
+            <!-- Badan bawah -->
+            <circle cx="55" cy="102" r="28" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+            <!-- Badan tengah -->
+            <circle cx="55" cy="68" r="21" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+            <!-- Tangan ranting -->
+            <path d="M34,66 L14,50 M18,54 L12,62" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+            <path d="M76,66 L96,50 M92,54 L98,62" stroke="#78350f" stroke-width="4" stroke-linecap="round" />
+            <!-- Skaf ungu -->
+            <path d="M38,52 Q55,60 72,52" fill="none" stroke="#8b5cf6" stroke-width="9" stroke-linecap="round" />
+            <rect x="64" y="54" width="9" height="22" rx="4" fill="#a78bfa" />
+            <!-- Butang arang -->
+            <circle cx="55" cy="70" r="3" fill="#1e293b" />
+            <circle cx="55" cy="80" r="3" fill="#1e293b" />
+            <circle cx="55" cy="96" r="3.5" fill="#1e293b" />
+            <!-- Kepala -->
+            <circle cx="55" cy="36" r="19" fill="#ffffff" stroke="#bae6fd" stroke-width="3" />
+            <!-- Rambut ranting -->
+            <path d="M55,17 L55,8 M55,12 L48,6 M55,12 L62,7" stroke="#78350f" stroke-width="2.5" stroke-linecap="round" />
+            <!-- Mata -->
+            <circle cx="48" cy="33" r="3.2" fill="#0f172a" />
+            <circle cx="62" cy="33" r="3.2" fill="#0f172a" />
+            <circle cx="49" cy="32" r="1" fill="#ffffff" />
+            <circle cx="63" cy="32" r="1" fill="#ffffff" />
+            <!-- Hidung lobak merah -->
+            <polygon points="55,37 55,43 74,40" fill="#f97316" />
+            <!-- Senyum comel -->
+            <path d="M46,45 Q55,52 64,45" fill="none" stroke="#0f172a" stroke-width="2.3" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <p class="text-sky-900 font-bold text-sm sm:text-base max-w-xl mx-auto mb-5 leading-relaxed">
+        Bantu Puteri Ais dan Si Salji menyalakan <strong>12 Kristal Salji</strong> untuk membuka pintu Istana Ais!
+        Jawab <strong>6 soalan Permudahkan Ungkapan</strong> dan <strong>6 soalan Persamaan Algebra Ringkas</strong> dengan tepat.
+      </p>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 max-w-lg mx-auto mb-6 text-left">
+        <div class="bg-sky-50/90 border-2 border-sky-200 rounded-2xl p-3 flex items-center gap-3">
+          <div class="text-2xl bg-sky-200/70 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">🧩</div>
+          <div>
+            <div class="font-cartoon font-bold text-sky-900 text-sm">Pusingan 1 (Soalan 1–6)</div>
+            <div class="text-xs font-bold text-sky-700">Permudahkan Ungkapan Algebra</div>
+          </div>
+        </div>
+        <div class="bg-purple-50/90 border-2 border-purple-200 rounded-2xl p-3 flex items-center gap-3">
+          <div class="text-2xl bg-purple-200/70 rounded-xl w-11 h-11 flex items-center justify-center shrink-0">🔮</div>
+          <div>
+            <div class="font-cartoon font-bold text-purple-900 text-sm">Pusingan 2 (Soalan 7–12)</div>
+            <div class="text-xs font-bold text-purple-700">Selesaikan Persamaan Algebra</div>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" onclick="startGame()" class="btn-ice px-10 py-3.5 text-xl sm:text-2xl font-bold tracking-wide">
+        🚀 Mula Misi!
+      </button>
+    </main>
+
+    <!-- SKRIN 2: PERMAINAN -->
+    <main id="screen-game" class="hidden-screen w-full flex flex-col gap-3">
+      <!-- Laluan 12 Kristal Salji -->
+      <div class="ice-card px-3 py-2.5 sm:px-5 sm:py-3">
+        <div class="flex items-center justify-between mb-1.5">
+          <span class="text-xs sm:text-sm font-extrabold text-sky-900">❄️ Laluan Kristal Salji</span>
+          <span id="progress-label" class="text-xs sm:text-sm font-extrabold text-purple-700">Soalan 1 / 12</span>
+        </div>
+        <div id="crystal-path" class="flex items-center justify-between gap-1 overflow-x-auto pb-0.5">
+          <!-- Dijana oleh JS -->
+        </div>
+      </div>
+
+      <!-- Kad Soalan Utama -->
+      <section class="ice-card p-4 sm:p-7">
+        <!-- Kategori -->
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <span id="category-badge" class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold bg-sky-100 text-sky-800 border-2 border-sky-200">
+            🧩 Permudahkan Ungkapan Algebra
+          </span>
+          <span class="text-xs font-bold text-sky-700 bg-white/80 px-3 py-1 rounded-full border border-sky-200">
+            +100 Mata / Betul
+          </span>
+        </div>
+
+        <!-- Maskot & Buih Dialog -->
+        <div class="flex items-center gap-3 bg-white/65 border-2 border-white rounded-2xl p-2.5 sm:p-3 mb-4">
+          <div id="mascot-emoji" class="text-3xl sm:text-4xl bg-sky-100 rounded-2xl w-12 h-12 sm:w-14 sm:h-14 flex items-center justify-center shrink-0 border-2 border-white shadow-sm">
+            ⛄
+          </div>
+          <p id="mascot-msg" class="text-xs sm:text-sm font-bold text-sky-900 leading-snug">
+            Jom selesaikan soalan ini bersama-sama! Pilih jawapan yang paling tepat.
+          </p>
+        </div>
+
+        <!-- Paparan Soalan Algebra -->
+        <div class="bg-gradient-to-br from-sky-900 via-blue-800 to-indigo-900 rounded-3xl p-5 sm:p-7 text-center border-4 border-sky-200 shadow-inner mb-5">
+          <div id="question-instruction" class="text-sky-200 font-bold text-sm sm:text-base mb-1">
+            Permudahkan:
+          </div>
+          <div id="question-expr" class="font-cartoon text-3xl sm:text-5xl font-bold text-white tracking-wide drop-shadow">
+            3(x + 9)
+          </div>
+        </div>
+
+        <!-- 4 Pilihan Jawapan -->
+        <div id="options-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 mb-4">
+          <!-- Dijana oleh JS -->
+        </div>
+
+        <!-- Kotak Maklum Balas & Jalan Kerja -->
+        <div id="feedback-box" class="hidden rounded-2xl p-4 border-2 transition-all">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <h3 id="feedback-title" class="font-cartoon text-lg sm:text-xl font-bold mb-1"></h3>
+              <p class="text-sm font-bold text-sky-900">
+                <span class="underline">Jalan Kerja:</span> <span id="feedback-working" class="font-extrabold"></span>
+              </p>
+            </div>
+            <button id="next-btn" type="button" onclick="nextQuestion()" class="btn-purple px-6 py-2.5 text-base font-bold shrink-0">
+              Seterusnya ➜
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- SKRIN 3: TAMAT (KEPUTUSAN) -->
+    <main id="screen-end" class="hidden-screen ice-card w-full p-6 sm:p-8 text-center">
+      <div class="text-5xl sm:text-6xl mb-2" id="end-trophy">👑</div>
+      <h2 class="font-cartoon text-3xl sm:text-4xl font-bold text-sky-900 mb-1">
+        Misi Tamat!
+      </h2>
+      <p id="end-badge" class="inline-block bg-purple-100 text-purple-800 border-2 border-purple-200 px-4 py-1 rounded-full font-cartoon font-bold text-base sm:text-lg mb-4">
+        Ratu / Raja Ais Algebra
+      </p>
+
+      <!-- Bintang (1–3) -->
+      <div id="end-stars" class="flex items-center justify-center gap-2 text-4xl sm:text-5xl mb-5">
+        <span>⭐</span><span>⭐</span><span>⭐</span>
+      </div>
+
+      <!-- Ringkasan Skor -->
+      <div class="grid grid-cols-3 gap-2.5 sm:gap-4 max-w-md mx-auto mb-6">
+        <div class="bg-white/85 border-2 border-sky-200 rounded-2xl p-3">
+          <div class="text-xs font-bold text-sky-700">Betul</div>
+          <div id="end-correct" class="font-cartoon text-2xl sm:text-3xl font-bold text-emerald-600">0/12</div>
+        </div>
+        <div class="bg-white/85 border-2 border-sky-200 rounded-2xl p-3">
+          <div class="text-xs font-bold text-sky-700">Jumlah Mata</div>
+          <div id="end-score" class="font-cartoon text-2xl sm:text-3xl font-bold text-sky-700">0</div>
+        </div>
+        <div class="bg-white/85 border-2 border-purple-200 rounded-2xl p-3">
+          <div class="text-xs font-bold text-purple-700">Streak Terbaik</div>
+          <div id="end-streak" class="font-cartoon text-2xl sm:text-3xl font-bold text-purple-600">0</div>
+        </div>
+      </div>
+
+      <p id="end-message" class="text-sky-900 font-bold text-sm sm:text-base max-w-md mx-auto mb-6 leading-relaxed">
+        Tahniah! Pintu Istana Ais kini terbuka luas dengan cahaya kristal salji!
+      </p>
+
+      <button type="button" onclick="startGame()" class="btn-ice px-8 py-3.5 text-lg sm:text-xl font-bold">
+        🔄 Main Semula
+      </button>
+    </main>
+
+    <!-- Footer kecil -->
+    <footer class="mt-4 text-center text-sky-900/80 font-bold text-xs drop-shadow-sm">
+      ❄️ Misi Istana Ais • Belajar Algebra dengan Ceria ⛄
+    </footer>
+  </div>
+
+  <script>
+    // =========================================================================
+    // DATA 12 SOALAN (Diambil terus daripada SimpleAlgebra.pdf)
+    // =========================================================================
+    const QUESTIONS = [
+      // 6 Soalan Permudahkan Ungkapan Algebra
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "3(x + 9)",
+        correct: "3x + 27",
+        options: ["3x + 27", "3x + 9", "3x + 12", "27x"],
+        working: "3 × x + 3 × 9 = 3x + 27"
+      },
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "(-6)(8x - 4)",
+        correct: "-48x + 24",
+        options: ["-48x + 24", "-48x - 24", "48x - 24", "-48x + 4"],
+        working: "(-6 × 8x) + (-6 × -4) = -48x + 24"
+      },
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "7x + 3 - 3x",
+        correct: "4x + 3",
+        options: ["4x + 3", "10x + 3", "4x - 3", "7x"],
+        working: "(7x - 3x) + 3 = 4x + 3"
+      },
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "3 + 10x² + 2",
+        correct: "10x² + 5",
+        options: ["10x² + 5", "15x²", "10x² + 6", "13x² + 2"],
+        working: "10x² + (3 + 2) = 10x² + 5"
+      },
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "4x + 6(2 - 5x)",
+        correct: "-26x + 12",
+        options: ["-26x + 12", "34x + 12", "-26x + 2", "-30x + 12"],
+        working: "4x + 12 - 30x = (4x - 30x) + 12 = -26x + 12"
+      },
+      {
+        category: "Permudahkan Ungkapan Algebra",
+        icon: "🧩",
+        instruction: "Permudahkan:",
+        expr: "2x² - 5x - 7x",
+        correct: "2x² - 12x",
+        options: ["2x² - 12x", "2x² + 2x", "-10x²", "2x² - 2x"],
+        working: "2x² + (-5x - 7x) = 2x² - 12x"
+      },
+      // 6 Soalan Persamaan Algebra Ringkas
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "3x = 15",
+        correct: "x = 5",
+        options: ["x = 5", "x = 4", "x = 12", "x = 45"],
+        working: "x = 15 ÷ 3 = 5"
+      },
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "x/6 = 3",
+        correct: "x = 18",
+        options: ["x = 18", "x = 2", "x = 9", "x = 12"],
+        working: "x = 3 × 6 = 18"
+      },
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "2x = 24",
+        correct: "x = 12",
+        options: ["x = 12", "x = 22", "x = 48", "x = 10"],
+        working: "x = 24 ÷ 2 = 12"
+      },
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "6x = 30",
+        correct: "x = 5",
+        options: ["x = 5", "x = 6", "x = 24", "x = 36"],
+        working: "x = 30 ÷ 6 = 5"
+      },
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "9x = 63",
+        correct: "x = 7",
+        options: ["x = 7", "x = 8", "x = 6", "x = 9"],
+        working: "x = 63 ÷ 9 = 7"
+      },
+      {
+        category: "Persamaan Algebra Ringkas",
+        icon: "🔮",
+        instruction: "Selesaikan:",
+        expr: "x/2 = 4",
+        correct: "x = 8",
+        options: ["x = 8", "x = 2", "x = 6", "x = 10"],
+        working: "x = 4 × 2 = 8"
+      }
+    ];
+
+    const CHEER_MESSAGES = [
+      "Hebat sekali! Kristal salji menyala terang! ❄️✨",
+      "Wah, pandainya! Puteri Ais sangat bangga! 👑",
+      "Betul! Kuasa ais algebra kamu semakin kuat! 💎",
+      "Tepat sekali! Si Salji melompat kegembiraan! ⛄🎉"
+    ];
+
+    const ENCOURAGE_MESSAGES = [
+      "Hampir tepat! Jangan putus asa, semak jalan kerja di bawah ya! ⛄",
+      "Tidak mengapa, cuba lagi di soalan seterusnya! Kamu pasti boleh! 💪",
+      "Oh, sedikit lagi! Lihat langkah penyelesaian untuk lebih faham. ✨"
+    ];
+
+    // =========================================================================
+    // PEMBOLEH UBAH PERMAINAN
+    // =========================================================================
+    let currentIndex = 0;
+    let score = 0;
+    let correctCount = 0;
+    let streak = 0;
+    let bestStreak = 0;
+    let answered = false;
+    let results = []; // 'correct' atau 'wrong'
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    // =========================================================================
+    // KESAN BUNYI (Web Audio API - tanpa fail luar)
+    // =========================================================================
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration, type = "sine", delay = 0, vol = 0.14) {
+      if (!soundEnabled) return;
+      try {
+        const ctx = getAudioCtx();
+        if (!ctx) return;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, ctx.currentTime + delay);
+        gain.gain.setValueAtTime(0.001, ctx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(vol, ctx.currentTime + delay + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(ctx.currentTime + delay);
+        osc.stop(ctx.currentTime + delay + duration + 0.03);
+      } catch (e) {
+        // Abaikan jika pelayar menyekat audio
+      }
+    }
+
+    function playCorrectSound() {
+      playTone(523.25, 0.14, "triangle", 0, 0.14);   // C5
+      playTone(659.25, 0.14, "triangle", 0.09, 0.14); // E5
+      playTone(783.99, 0.18, "triangle", 0.18, 0.14); // G5
+      playTone(1046.5, 0.35, "sine", 0.27, 0.12);     // C6
+    }
+
+    function playWrongSound() {
+      playTone(300, 0.18, "sawtooth", 0, 0.08);
+      playTone(230, 0.28, "sawtooth", 0.14, 0.08);
+    }
+
+    function playFanfareSound() {
+      playTone(523.25, 0.15, "triangle", 0, 0.13);
+      playTone(659.25, 0.15, "triangle", 0.12, 0.13);
+      playTone(783.99, 0.15, "triangle", 0.24, 0.13);
+      playTone(1046.5, 0.45, "triangle", 0.36, 0.15);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById("sound-icon").textContent = soundEnabled ? "🔊" : "🔇";
+      document.getElementById("sound-text").textContent = soundEnabled ? "Bunyi" : "Senyap";
+      if (soundEnabled) playTone(660, 0.1, "sine", 0, 0.08);
+    }
+
+    // =========================================================================
+    // EFEK SALJI & KILAUAN AIS
+    // =========================================================================
+    function initSnowflakes() {
+      const container = document.getElementById("snow-container");
+      const flakes = ["❄", "❅", "❆", "✦", "•"];
+      const count = 26;
+      for (let i = 0; i < count; i++) {
+        const el = document.createElement("span");
+        el.className = "snowflake";
+        el.textContent = flakes[i % flakes.length];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (10 + Math.random() * 16) + "px";
+        el.style.animationDuration = (7 + Math.random() * 9) + "s";
+        el.style.animationDelay = (-Math.random() * 12) + "s";
+        el.style.opacity = (0.45 + Math.random() * 0.5).toFixed(2);
+        container.appendChild(el);
+      }
+    }
+
+    function spawnIceBurst(x, y) {
+      const icons = ["❄️", "✨", "💎", "⭐", "✦"];
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement("span");
+        p.className = "sparkle-burst";
+        p.textContent = icons[i % icons.length];
+        p.style.left = x + "px";
+        p.style.top = y + "px";
+        const angle = (Math.PI * 2 * i) / 12 + (Math.random() * 0.3);
+        const dist = 55 + Math.random() * 65;
+        p.style.setProperty("--tx", Math.cos(angle) * dist + "px");
+        p.style.setProperty("--ty", Math.sin(angle) * dist + "px");
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 950);
+      }
+    }
+
+    // Rawak susunan pilihan jawapan
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    // =========================================================================
+    // LOGIK PERMAINAN
+    // =========================================================================
+    function startGame() {
+      currentIndex = 0;
+      score = 0;
+      correctCount = 0;
+      streak = 0;
+      bestStreak = 0;
+      results = [];
+      answered = false;
+
+      document.getElementById("screen-start").classList.add("hidden-screen");
+      document.getElementById("screen-end").classList.add("hidden-screen");
+      document.getElementById("screen-game").classList.remove("hidden-screen");
+      document.getElementById("hud-badges").classList.remove("hidden");
+      document.getElementById("hud-badges").classList.add("flex");
+
+      updateHUD();
+      renderCrystalPath();
+      loadQuestion();
+      playTone(587.33, 0.12, "triangle", 0, 0.1);
+    }
+
+    function updateHUD() {
+      document.getElementById("score-val").textContent = score;
+      document.getElementById("streak-val").textContent = streak;
+    }
+
+    function renderCrystalPath() {
+      const path = document.getElementById("crystal-path");
+      path.innerHTML = "";
+      for (let i = 0; i < QUESTIONS.length; i++) {
+        const node = document.createElement("div");
+        node.className = "crystal-node shrink-0";
+        if (results[i] === "correct") {
+          node.classList.add("done-correct");
+          node.textContent = "❄";
+        } else if (results[i] === "wrong") {
+          node.classList.add("done-wrong");
+          node.textContent = "✕";
+        } else if (i === currentIndex) {
+          node.classList.add("active");
+          node.textContent = i + 1;
+        } else {
+          node.textContent = i + 1;
+        }
+        path.appendChild(node);
+      }
+      document.getElementById("progress-label").textContent = `Soalan ${currentIndex + 1} / ${QUESTIONS.length}`;
+    }
+
+    function loadQuestion() {
+      answered = false;
+      const q = QUESTIONS[currentIndex];
+
+      document.getElementById("category-badge").textContent = `${q.icon} ${q.category}`;
+      document.getElementById("question-instruction").textContent = q.instruction;
+      document.getElementById("question-expr").textContent = q.expr;
+
+      document.getElementById("mascot-emoji").textContent = currentIndex % 2 === 0 ? "⛄" : "👸";
+      document.getElementById("mascot-msg").textContent =
+        currentIndex < 6
+          ? "Jom permudahkan ungkapan algebra ini! Pilih jawapan yang tepat."
+          : "Mantap! Sekarang mari selesaikan persamaan algebra untuk nilai x.";
+
+      const feedbackBox = document.getElementById("feedback-box");
+      feedbackBox.classList.add("hidden");
+
+      const optionsGrid = document.getElementById("options-grid");
+      optionsGrid.innerHTML = "";
+      const shuffled = shuffleArray(q.options);
+
+      shuffled.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn py-3.5 px-4 text-lg sm:text-xl font-bold w-full";
+        btn.textContent = opt;
+        btn.onclick = (e) => selectAnswer(btn, opt, e);
+        optionsGrid.appendChild(btn);
+      });
+
+      renderCrystalPath();
+    }
+
+    function selectAnswer(clickedBtn, selectedValue, event) {
+      if (answered) return;
+      answered = true;
+
+      const q = QUESTIONS[currentIndex];
+      const isCorrect = selectedValue === q.correct;
+      const allBtns = document.querySelectorAll("#options-grid .option-btn");
+
+      allBtns.forEach((btn) => {
+        btn.disabled = true;
+        if (btn.textContent === q.correct) {
+          btn.classList.add("correct");
+        }
+      });
+
+      const feedbackBox = document.getElementById("feedback-box");
+      const feedbackTitle = document.getElementById("feedback-title");
+      const feedbackWorking = document.getElementById("feedback-working");
+      const nextBtn = document.getElementById("next-btn");
+
+      if (isCorrect) {
+        correctCount++;
+        streak++;
+        if (streak > bestStreak) bestStreak = streak;
+        score += 100 + (streak > 1 ? 20 : 0);
+        results[currentIndex] = "correct";
+
+        feedbackBox.className = "rounded-2xl p-4 border-2 bg-emerald-50/95 border-emerald-300";
+        feedbackTitle.className = "font-cartoon text-lg sm:text-xl font-bold mb-1 text-emerald-700";
+        feedbackTitle.textContent = "✅ Betul! Syabas!";
+        document.getElementById("mascot-emoji").textContent = "🥳";
+        document.getElementById("mascot-msg").textContent =
+          CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+
+        playCorrectSound();
+        const rect = clickedBtn.getBoundingClientRect();
+        const cx = event && event.clientX ? event.clientX : rect.left + rect.width / 2;
+        const cy = event && event.clientY ? event.clientY : rect.top + rect.height / 2;
+        spawnIceBurst(cx, cy);
+      } else {
+        clickedBtn.classList.add("wrong");
+        streak = 0;
+        results[currentIndex] = "wrong";
+
+        feedbackBox.className = "rounded-2xl p-4 border-2 bg-rose-50/95 border-rose-300";
+        feedbackTitle.className = "font-cartoon text-lg sm:text-xl font-bold mb-1 text-rose-700";
+        feedbackTitle.textContent = `❄️ Kurang Tepat! Jawapan ialah ${q.correct}`;
+        document.getElementById("mascot-emoji").textContent = "🤗";
+        document.getElementById("mascot-msg").textContent =
+          ENCOURAGE_MESSAGES[Math.floor(Math.random() * ENCOURAGE_MESSAGES.length)];
+
+        playWrongSound();
+      }
+
+      feedbackWorking.textContent = q.working;
+      nextBtn.textContent = currentIndex === QUESTIONS.length - 1 ? "Lihat Keputusan 🏆" : "Seterusnya ➜";
+      feedbackBox.classList.remove("hidden");
+
+      updateHUD();
+      renderCrystalPath();
+    }
+
+    function nextQuestion() {
+      if (currentIndex < QUESTIONS.length - 1) {
+        currentIndex++;
+        loadQuestion();
+      } else {
+        showEndScreen();
+      }
+    }
+
+    function showEndScreen() {
+      document.getElementById("screen-game").classList.add("hidden-screen");
+      document.getElementById("screen-end").classList.remove("hidden-screen");
+
+      document.getElementById("end-correct").textContent = `${correctCount}/${QUESTIONS.length}`;
+      document.getElementById("end-score").textContent = score;
+      document.getElementById("end-streak").textContent = bestStreak;
+
+      let stars = 1;
+      let badge = "Wira Salji Algebra";
+      let trophy = "⛄";
+      let msg = "Usaha yang baik! Teruskan berlatih untuk menyalakan lebih banyak kristal salji.";
+
+      if (correctCount >= 10) {
+        stars = 3;
+        badge = "Ratu / Raja Ais Algebra";
+        trophy = "👑";
+        msg = "Luar biasa! Pintu Istana Ais kini terbuka luas dengan cahaya kristal yang berkilauan!";
+      } else if (correctCount >= 6) {
+        stars = 2;
+        badge = "Penjaga Kristal Salji";
+        trophy = "💎";
+        msg = "Tahniah! Kamu sudah menguasai asas algebra. Cuba lagi untuk capai 3 bintang!";
+      }
+
+      document.getElementById("end-trophy").textContent = trophy;
+      document.getElementById("end-badge").textContent = badge;
+      document.getElementById("end-message").textContent = msg;
+      document.getElementById("end-stars").innerHTML =
+        Array.from({ length: 3 }, (_, i) =>
+          `<span class="${i < stars ? 'opacity-100' : 'opacity-25 grayscale'}">⭐</span>`
+        ).join("");
+
+      playFanfareSound();
+    }
+
+    // Mula salji apabila halaman siap dimuatkan
+    window.onload = function () {
+      initSnowflakes();
+    };
+  </script>
+</body>
+</html>
